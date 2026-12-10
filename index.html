@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ครูติ้งโต๊ะจีน จ.เลย — บริการรับจัดโต๊ะจีน บุฟเฟต์ และอาหารเลี้ยงพระ</title>
   <meta name="description" content="ครูติ้งโต๊ะจีน จ.เลย บริการรับจัดโต๊ะจีน บุฟเฟต์ และอาหารเลี้ยงพระในจังหวัดเลย อร่อย สะอาด จัดโต๊ะผ้าคลุมผูกโบว์ครบชุดทุกราคา โทร 087-8587665" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="th_TH" />
+  <meta property="og:title" content="ครูติ้งโต๊ะจีน จ.เลย — รับจัดโต๊ะจีน บุฟเฟต์ และอาหารเลี้ยงพระ" />
+  <meta property="og:description" content="รับจัดโต๊ะจีนเริ่ม 1,400 บาท และบุฟเฟต์ 62 เมนู ในจังหวัดเลย อร่อย สะอาด รวมโต๊ะ-เก้าอี้ผ้าคลุมผูกโบว์ครบชุด โทร 087-8587665 หรือ LINE @kruting" />
+  <meta property="og:image" content="assets/opt/30.jpg" />
   <link rel="icon" href="assets/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,6 +71,7 @@
       background-color: var(--canvas);
       color: var(--ink);
       scroll-padding-top: 92px;
+      overflow-x: clip;
     }
 
     body {
@@ -75,7 +81,7 @@
       background-color: var(--canvas);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      overflow-x: hidden;
+      overflow-x: clip;
       padding-left: env(safe-area-inset-left);
       padding-right: env(safe-area-inset-right);
     }
@@ -474,11 +480,32 @@
       border-top: 1px solid var(--line);
       background: rgba(255, 255, 255, 0.98);
       padding: 16px 24px 24px;
+      position: relative;
+      z-index: 51;
     }
 
     .mobile-drawer.open {
       display: block;
       animation: fadeSlideDown 0.24s var(--ease-out) both;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 48;
+      background: rgba(20, 12, 12, 0.42);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease-out), visibility 0.24s var(--ease-out);
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .mobile-drawer-links {
@@ -1235,6 +1262,74 @@
       flex-shrink: 0;
     }
 
+    /* Buffet Estimator */
+    .buffet-estimator {
+      margin-top: var(--space-5);
+      background: var(--canvas);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .buffet-est-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .buffet-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .buffet-field label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .buffet-field .stepper {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .buffet-field .stepper input {
+      width: 100%;
+      min-width: 44px;
+      flex: 1;
+    }
+
+    .buffet-est-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--line);
+    }
+
+    .buffet-est-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .buffet-est-per {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .buffet-est-total {
+      font-family: 'Noto Serif Thai', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--crimson-deep);
+    }
+
     /* Editorial Gallery (Clean, Uncluttered, Borderless Photography) */
     .gallery-toolbar {
       display: flex;
@@ -1447,6 +1542,74 @@
       font-size: 0.92rem;
       color: var(--ink-secondary);
       line-height: 1.65;
+    }
+
+    /* FAQ Accordion */
+    .section-faq {
+      padding: 72px 0;
+    }
+
+    .faq-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      gap: var(--space-12);
+      align-items: start;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.2s var(--ease-out);
+    }
+
+    .faq-item[open] {
+      border-color: var(--line-strong);
+    }
+
+    .faq-question {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+    }
+
+    .faq-question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-question:hover {
+      color: var(--crimson-primary);
+    }
+
+    .faq-chevron {
+      color: var(--crimson-primary);
+      flex-shrink: 0;
+      transition: transform 0.24s var(--ease-out);
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 0 20px 18px;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.7;
     }
 
     /* Contact & LINE Section */
@@ -1988,9 +2151,13 @@
     }
 
     @media (hover: none) {
-      .gallery-tile-overlay {
+      .gallery-tile.is-lead .gallery-tile-overlay {
         opacity: 1;
-        background: linear-gradient(180deg, rgba(24, 12, 12, 0) 52%, rgba(24, 12, 12, 0.72) 100%);
+        background: linear-gradient(180deg, rgba(24, 12, 12, 0) 56%, rgba(24, 12, 12, 0.72) 100%);
+      }
+
+      .gallery-tile:not(.is-lead) .gallery-tile-overlay {
+        display: none;
       }
 
       .gallery-tile-title {
@@ -2039,8 +2206,13 @@
       .hero-grid,
       .package-stage,
       .buffet-layout,
+      .faq-layout,
       .contact-card {
         grid-template-columns: 1fr;
+      }
+
+      .faq-layout {
+        gap: var(--space-6);
       }
 
       .hero-grid {
@@ -2081,24 +2253,130 @@
         display: none;
       }
 
-      .section {
-        padding: 60px 0;
+      .section,
+      .section-steps,
+      .section-faq {
+        padding: 52px 0;
       }
 
       .section-head {
-        margin-bottom: var(--space-6);
+        margin-bottom: var(--space-5);
       }
 
+      /* Mobile First-Screen Hero: Photo + Headline + Primary CTA above the fold */
       .hero {
-        padding: 32px 0 48px;
+        padding: 18px 0 36px;
       }
 
-      .hero-facts,
+      .hero-grid {
+        gap: 20px;
+      }
+
+      .hero-media {
+        order: -1;
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .hero-photo-main {
+        aspect-ratio: 16 / 9;
+        border-radius: var(--radius-md);
+      }
+
+      .hero-photo-sub {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: clamp(1.58rem, 6.2vw, 2.05rem);
+        line-height: 1.26;
+        margin-bottom: 10px;
+      }
+
+      .hero-desc {
+        font-size: 0.92rem;
+        line-height: 1.6;
+        margin-bottom: 18px;
+      }
+
+      .hero-cta-group {
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .hero-facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        padding-top: 16px;
+      }
+
+      .hero-fact-label {
+        font-size: 0.7rem;
+      }
+
+      .hero-fact-value {
+        font-size: 0.78rem;
+        line-height: 1.35;
+      }
+
+      /* Mobile Horizontal Snap Tabs for 5 Banquet Tiers */
+      .tier-selector {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 10px;
+        padding: 2px 2px 8px;
+        margin-bottom: var(--space-4);
+      }
+
+      .tier-selector::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tier-selector .tier-tab {
+        flex: 0 0 148px;
+        scroll-snap-align: center;
+        padding: 13px 14px 12px;
+      }
+
+      .tier-selector .tier-tab:last-child {
+        grid-column: auto;
+      }
+
+      .tier-price {
+        font-size: 1.28rem;
+      }
+
       .trust-grid,
       .steps-timeline,
       .contact-channels,
-      .buffet-dish-grid {
+      .buffet-est-inputs {
         grid-template-columns: 1fr;
+      }
+
+      /* Mobile 2-column compact Buffet Dish Grid */
+      .buffet-dish-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 14px;
+        padding: 16px;
+      }
+
+      .buffet-dish-item {
+        font-size: 0.85rem;
+        padding: 7px 0;
+        gap: 8px;
+      }
+
+      .buffet-est-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .buffet-est-footer .btn {
+        width: 100%;
       }
 
       .steps-timeline {
@@ -2188,14 +2466,19 @@
         aspect-ratio: 16 / 10;
       }
 
-      .gallery-tile-overlay {
+      /* Pure borderless photography on mobile small tiles (caption shown in Lightbox) */
+      .gallery-tile:not(.is-lead) .gallery-tile-overlay {
+        display: none;
+      }
+
+      .gallery-tile.is-lead .gallery-tile-overlay {
         opacity: 1;
-        padding: 12px;
-        background: linear-gradient(180deg, rgba(24, 12, 12, 0) 50%, rgba(24, 12, 12, 0.72) 100%);
+        padding: 12px 14px;
+        background: linear-gradient(180deg, rgba(24, 12, 12, 0) 54%, rgba(24, 12, 12, 0.72) 100%);
       }
 
       .gallery-tile-title {
-        font-size: 0.82rem;
+        font-size: 0.84rem;
         transform: none;
       }
 
@@ -2356,7 +2639,11 @@
       }
     }
 
-    @media (max-width: 360px) {
+    @media (max-width: 340px) {
+      .buffet-dish-grid {
+        grid-template-columns: 1fr;
+      }
+
       .mobile-quick-bar .btn {
         font-size: 0.82rem;
         padding: 10px 8px;
@@ -2372,7 +2659,7 @@
     <div class="container nav-inner">
       <a href="#top" class="brand">
         <span class="brand-logo-wrap">
-          <img src="assets/logoWeb.png" alt="โลโก้ครูติ้งโต๊ะจีน จ.เลย" />
+          <img src="assets/opt/logoWeb.png" alt="โลโก้ครูติ้งโต๊ะจีน จ.เลย" decoding="async" />
         </span>
         <span class="brand-text">
           <span class="brand-name">ครูติ้งโต๊ะจีน จ.เลย</span>
@@ -2397,11 +2684,11 @@
         </a>
         <span class="nav-divider" aria-hidden="true"></span>
         <a href="https://www.facebook.com/Krutingfood" target="_blank" rel="noopener" class="btn btn-facebook btn-sm" title="Facebook: ครูติ้งโต๊ะจีน จ.เลย" aria-label="ไปที่ Facebook Page ครูติ้งโต๊ะจีน จ.เลย">
-          <img src="assets/facebook-logo.png" alt="" class="btn-social-icon" aria-hidden="true" />
+          <img src="assets/opt/facebook-logo.png" alt="" class="btn-social-icon" aria-hidden="true" decoding="async" />
           <span>ครูติ้งโต๊ะจีน จ.เลย</span>
         </a>
         <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=nrl8017j" target="_blank" rel="noopener" class="btn btn-line btn-sm">
-          <img src="assets/line-logo.png" alt="" class="btn-line-icon" aria-hidden="true" />
+          <img src="assets/opt/line-logo.png" alt="" class="btn-line-icon" aria-hidden="true" decoding="async" />
           <span>แอดไลน์ @kruting</span>
         </a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="เปิดเมนูนำทาง">
@@ -2421,11 +2708,11 @@
       <div class="mobile-drawer-actions">
         <a href="tel:0878587665" class="btn btn-outline btn-sm tabular">โทร 087-8587665</a>
         <a href="https://www.facebook.com/Krutingfood" target="_blank" rel="noopener" class="btn btn-facebook btn-sm">
-          <img src="assets/facebook-logo.png" alt="" class="btn-social-icon" aria-hidden="true" />
+          <img src="assets/opt/facebook-logo.png" alt="" class="btn-social-icon" aria-hidden="true" decoding="async" />
           <span>Facebook: ครูติ้งโต๊ะจีน จ.เลย</span>
         </a>
         <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=nrl8017j" target="_blank" rel="noopener" class="btn btn-line btn-sm">
-          <img src="assets/line-logo.png" alt="" class="btn-line-icon" aria-hidden="true" />
+          <img src="assets/opt/line-logo.png" alt="" class="btn-line-icon" aria-hidden="true" decoding="async" />
           <span>แอดไลน์ @kruting</span>
         </a>
       </div>
@@ -2433,6 +2720,8 @@
 
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
 
   <main id="top">
     <!-- Hero -->
@@ -2467,14 +2756,14 @@
         </div>
 
         <div class="hero-media">
-          <figure class="hero-photo-main" data-zoom-src="assets/30.jpg" data-zoom-title="จัดโต๊ะจีนกลางแจ้งใต้ร่มไม้ ผ้าคลุมขาวโบว์ทอง" tabindex="0" role="button" aria-label="ขยายดูภาพบรรยากาศจัดโต๊ะจีนกลางแจ้ง">
-            <img src="assets/30.jpg" alt="บรรยากาศจัดโต๊ะจีนกลางแจ้งของครูติ้งโต๊ะจีน จ.เลย โต๊ะคลุมผ้าขาวและเก้าอี้ผูกโบว์ทอง" />
+          <figure class="hero-photo-main" data-zoom-src="assets/opt/30.jpg" data-zoom-title="จัดโต๊ะจีนกลางแจ้งใต้ร่มไม้ ผ้าคลุมขาวโบว์ทอง" tabindex="0" role="button" aria-label="ขยายดูภาพบรรยากาศจัดโต๊ะจีนกลางแจ้ง">
+            <img src="assets/opt/30.jpg" alt="บรรยากาศจัดโต๊ะจีนกลางแจ้งของครูติ้งโต๊ะจีน จ.เลย โต๊ะคลุมผ้าขาวและเก้าอี้ผูกโบว์ทอง" fetchpriority="high" decoding="async" />
           </figure>
-          <figure class="hero-photo-sub" data-zoom-src="assets/13.jpg" data-zoom-title="ยำรสแซ่บเครื่องแน่น — ครูติ้งโต๊ะจีน จ.เลย" tabindex="0" role="button" aria-label="ขยายดูภาพเมนูยำโต๊ะจีน">
-            <img src="assets/13.jpg" alt="เมนูยำและอาหารโต๊ะจีนครูติ้ง จ.เลย" />
+          <figure class="hero-photo-sub" data-zoom-src="assets/opt/13.jpg" data-zoom-title="ยำรสแซ่บเครื่องแน่น — ครูติ้งโต๊ะจีน จ.เลย" tabindex="0" role="button" aria-label="ขยายดูภาพเมนูยำโต๊ะจีน">
+            <img src="assets/opt/13.jpg" alt="เมนูยำและอาหารโต๊ะจีนครูติ้ง จ.เลย" decoding="async" />
           </figure>
-          <figure class="hero-photo-sub" data-zoom-src="assets/16.jpg" data-zoom-title="ยำรวมทะเลหมูยอสดใหม่" tabindex="0" role="button" aria-label="ขยายดูภาพยำรวมทะเลหมูยอ">
-            <img src="assets/16.jpg" alt="เมนูยำรวมทะเลหมูยอสดใหม่" />
+          <figure class="hero-photo-sub" data-zoom-src="assets/opt/16.jpg" data-zoom-title="ยำรวมทะเลหมูยอสดใหม่" tabindex="0" role="button" aria-label="ขยายดูภาพยำรวมทะเลหมูยอ">
+            <img src="assets/opt/16.jpg" alt="เมนูยำรวมทะเลหมูยอสดใหม่" decoding="async" />
           </figure>
         </div>
       </div>
@@ -2562,7 +2851,7 @@
         <div class="package-stage" id="packageStage" data-reveal>
           <div>
             <div class="package-visual" id="pkgVisual" tabindex="0" role="button" aria-label="คลิกเพื่อขยายดูภาพอาหารประจำแพ็กเกจ">
-              <img id="pkgImg" src="assets/3.jpg" alt="ภาพอาหารโต๊ะจีนชุด 1,800 บาท" />
+              <img id="pkgImg" src="assets/opt/3.jpg" alt="ภาพอาหารโต๊ะจีนชุด 1,800 บาท" decoding="async" />
               <span class="package-visual-hint">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
                 คลิกเพื่อขยายภาพ
@@ -2649,11 +2938,11 @@
             </div>
 
             <div class="buffet-photos">
-              <figure data-zoom-src="assets/14.jpg" data-zoom-title="ปลาทอดสมุนไพรสด — ครูติ้งโต๊ะจีน จ.เลย" tabindex="0" role="button" aria-label="ขยายดูภาพปลาทอดสมุนไพร">
-                <img src="assets/14.jpg" alt="ปลาทอดสมุนไพร ครูติ้งโต๊ะจีน" loading="lazy" />
+              <figure data-zoom-src="assets/opt/14.jpg" data-zoom-title="ปลาทอดสมุนไพรสด — ครูติ้งโต๊ะจีน จ.เลย" tabindex="0" role="button" aria-label="ขยายดูภาพปลาทอดสมุนไพร">
+                <img src="assets/opt/14.jpg" alt="ปลาทอดสมุนไพร ครูติ้งโต๊ะจีน" loading="lazy" decoding="async" />
               </figure>
-              <figure data-zoom-src="assets/28.jpg" data-zoom-title="ปลาทอดลุยสวนเครื่องสมุนไพรสด" tabindex="0" role="button" aria-label="ขยายดูภาพปลาทอดลุยสวน">
-                <img src="assets/28.jpg" alt="ปลาทอดลุยสวนสมุนไพรสด" loading="lazy" />
+              <figure data-zoom-src="assets/opt/28.jpg" data-zoom-title="ปลาทอดลุยสวนเครื่องสมุนไพรสด" tabindex="0" role="button" aria-label="ขยายดูภาพปลาทอดลุยสวน">
+                <img src="assets/opt/28.jpg" alt="ปลาทอดลุยสวนสมุนไพรสด" loading="lazy" decoding="async" />
               </figure>
             </div>
           </div>
@@ -2667,6 +2956,45 @@
               <button type="button" class="filter-pill" data-buffet="dessert">เมนูของหวาน (5)</button>
             </div>
             <div class="buffet-dish-grid" id="buffetDishGrid"></div>
+
+            <div class="buffet-estimator" aria-label="ตัวคำนวณงบบุฟเฟต์เบื้องต้น">
+              <div class="buffet-est-inputs">
+                <div class="buffet-field">
+                  <label for="buffetGuests">จำนวนแขก (ท่าน)</label>
+                  <div class="stepper">
+                    <button type="button" id="decBuffetGuests" aria-label="ลดจำนวนแขก">−</button>
+                    <input type="number" id="buffetGuests" value="100" min="10" max="1000" step="10" class="tabular" />
+                    <button type="button" id="incBuffetGuests" aria-label="เพิ่มจำนวนแขก">+</button>
+                  </div>
+                </div>
+                <div class="buffet-field">
+                  <label for="buffetSavory">อาหารคาว (50 บ./เมนู)</label>
+                  <div class="stepper">
+                    <button type="button" id="decBuffetSavory" aria-label="ลดจำนวนอาหารคาว">−</button>
+                    <input type="number" id="buffetSavory" value="4" min="1" max="10" class="tabular" />
+                    <button type="button" id="incBuffetSavory" aria-label="เพิ่มจำนวนอาหารคาว">+</button>
+                  </div>
+                </div>
+                <div class="buffet-field">
+                  <label for="buffetDessert">ของหวาน (30 บ./เมนู)</label>
+                  <div class="stepper">
+                    <button type="button" id="decBuffetDessert" aria-label="ลดจำนวนของหวาน">−</button>
+                    <input type="number" id="buffetDessert" value="1" min="0" max="5" class="tabular" />
+                    <button type="button" id="incBuffetDessert" aria-label="เพิ่มจำนวนของหวาน">+</button>
+                  </div>
+                </div>
+              </div>
+              <div class="buffet-est-footer">
+                <div class="buffet-est-summary">
+                  <span class="buffet-est-per tabular" id="buffetPerHead">ประมาณ 230 บาท / ท่าน (คาว 4 • หวาน 1)</span>
+                  <span class="buffet-est-total tabular" id="buffetTotalEstimate">23,000 บาท</span>
+                </div>
+                <button type="button" class="btn btn-outline btn-copy-quote" id="copyBuffetBtn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span id="copyBuffetLabel">คัดลอกสรุปบุฟเฟต์ส่ง LINE</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2748,8 +3076,72 @@
       </div>
     </section>
 
+    <!-- Authentic FAQ Accordion -->
+    <section id="faq" class="section section-faq" aria-label="คำถามที่พบบ่อย">
+      <div class="container">
+        <div class="faq-layout">
+          <div data-reveal>
+            <h2 class="section-title">คำถามที่พบบ่อย</h2>
+            <p class="section-lead">รวมคำตอบสำคัญเรื่องการจัดโต๊ะ อุปกรณ์ การปรับเมนู งานเลี้ยงพระ และการมัดจำจองคิว</p>
+          </div>
+
+          <div class="faq-list" data-reveal>
+            <details class="faq-item" open>
+              <summary class="faq-question">
+                <span>โต๊ะจีน 1 โต๊ะนั่งได้กี่ท่าน และราคารวมโต๊ะ-เก้าอี้แล้วหรือยัง?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="faq-answer">
+                โต๊ะมาตรฐานหน้ากว้าง 120 ซม. นั่งได้ 8 ท่านต่อโต๊ะ ราคารวมโต๊ะ เก้าอี้ ผ้าคลุมโต๊ะ ผ้าคลุมเก้าอี้ผูกโบว์ จาน ถ้วย ช้อน และตะเกียบครบชุดทุกราคา
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>สามารถเลือกสลับรายการอาหารในแต่ละแพ็กเกจได้ไหม?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="faq-answer">
+                ได้ครับ ในแต่ละจานของทุกแพ็กเกจมีรายการอาหารให้เลือกสลับได้ตามความเหมาะสมของแขกในงาน และสามารถปรึกษาจัดเมนูเพิ่มเติมกับครูติ้งทาง LINE @kruting ได้โดยตรง
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>เรื่องเครื่องดื่มและน้ำแข็งทางร้านดูแลอย่างไร?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="faq-answer">
+                สำหรับโต๊ะจีน เจ้าภาพสามารถเตรียมชุดน้ำดื่มเองได้อย่างยืดหยุ่น โดยทีมงานครูติ้งช่วยดูแลบริการเสิร์ฟวางให้ครบทุกโต๊ะตลอดงาน ส่วนบริการบุฟเฟต์รวมน้ำดื่มแบบกดดื่มไว้ในราคาแล้ว
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>รับจัดอาหารเลี้ยงพระด้วยไหม และต้องจัดกี่โต๊ะ?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="faq-answer">
+                รับจัดครับ สำหรับงานเลี้ยงพระ 9 รูปทางร้านแนะนำจัด 2 โต๊ะ พร้อมบริการจัดข้าวและอาหารพระพุทธ เจ้าที่ และศาลพระภูมิ เป็นถ้วยเล็กๆ ให้ฟรี ไม่มีค่าบริการเพิ่มเติม
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-question">
+                <span>การจองคิวต้องมัดจำเท่าไหร่ และให้บริการพื้นที่ใดบ้าง?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </summary>
+              <div class="faq-answer">
+                มัดจำจองคิวโต๊ะจีน 5,000 บาท ให้บริการจัดเลี้ยงในพื้นที่จังหวัดเลย สามารถสอบถามคิวว่างและแจ้งรายละเอียดสถานที่จัดงานได้ที่โทร 087-8587665 หรือ LINE @kruting
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact & LINE OA -->
-    <section id="contact" class="section">
+    <section id="contact" class="section section-alt">
       <div class="container">
         <div class="contact-card" data-reveal>
           <div class="contact-info">
@@ -2771,7 +3163,7 @@
                 <a href="https://www.facebook.com/Krutingfood" target="_blank" rel="noopener" class="channel-link">
                   <div class="channel-label">Facebook Page</div>
                   <div class="channel-value">
-                    <img src="assets/facebook-logo.png" alt="" aria-hidden="true" />
+                    <img src="assets/opt/facebook-logo.png" alt="" aria-hidden="true" decoding="async" />
                     <span>ครูติ้งโต๊ะจีน จ.เลย</span>
                   </div>
                 </a>
@@ -2787,10 +3179,10 @@
             <h3>แอดไลน์ @kruting</h3>
             <p>สแกน QR Code เพื่อสอบถามคิวว่าง ขอใบเสนอราคา และเลือกเมนูอาหารกับครูติ้งได้ทันที</p>
             <div class="qr-frame">
-              <img src="assets/krutingline.png" alt="QR Code ไลน์ @kruting ครูติ้งโต๊ะจีน จ.เลย" />
+              <img src="assets/opt/krutingline.png" alt="QR Code ไลน์ @kruting ครูติ้งโต๊ะจีน จ.เลย" loading="lazy" decoding="async" />
             </div>
             <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=nrl8017j" target="_blank" rel="noopener" class="btn btn-light btn-sm">
-              <img src="assets/line-logo.png" alt="" class="btn-line-icon" aria-hidden="true" />
+              <img src="assets/opt/line-logo.png" alt="" class="btn-line-icon" aria-hidden="true" decoding="async" />
               <span>เปิดแชท LINE @kruting</span>
               <svg class="btn-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
@@ -2807,7 +3199,7 @@
         <div>
           <div class="footer-brand">
             <span class="footer-logo">
-              <img src="assets/logoWeb.png" alt="โลโก้ครูติ้งโต๊ะจีน จ.เลย" />
+              <img src="assets/opt/logoWeb.png" alt="โลโก้ครูติ้งโต๊ะจีน จ.เลย" loading="lazy" decoding="async" />
             </span>
             <div>
               <div class="footer-brand-name">ครูติ้งโต๊ะจีน จ.เลย</div>
@@ -2826,6 +3218,7 @@
             <li><a href="#packages">แพ็กเกจโต๊ะจีน</a></li>
             <li><a href="#buffet">บริการบุฟเฟต์</a></li>
             <li><a href="#gallery">ผลงานและภาพทั้งหมด</a></li>
+            <li><a href="#faq">คำถามที่พบบ่อย</a></li>
           </ul>
         </div>
 
@@ -2840,14 +3233,14 @@
         </div>
 
         <div class="footer-qr">
-          <img src="assets/krutingline.png" alt="LINE QR @kruting" loading="lazy" />
+          <img src="assets/opt/krutingline.png" alt="LINE QR @kruting" loading="lazy" decoding="async" />
           <span>LINE @kruting</span>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>ครูติ้งโต๊ะจีน จ.เลย — รับจัดโต๊ะจีนและบุฟเฟต์ในจังหวัดเลย</span>
-        <span>แนวคิดออกแบบหน้าตาเว็บไซต์ใหม่ (Visual Redesign Mockup)</span>
+        <span>ครูติ้งโต๊ะจีน จ.เลย — รับจัดโต๊ะจีน บุฟเฟต์ และอาหารเลี้ยงพระในจังหวัดเลย</span>
+        <span class="tabular">© ครูติ้งโต๊ะจีน จ.เลย • โทร 087-8587665 • LINE @kruting</span>
       </div>
     </div>
   </footer>
@@ -2859,7 +3252,7 @@
       โทร 087-8587665
     </a>
     <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=nrl8017j" target="_blank" rel="noopener" class="btn btn-line">
-      <img src="assets/line-logo.png" alt="" class="btn-line-icon" aria-hidden="true" />
+      <img src="assets/opt/line-logo.png" alt="" class="btn-line-icon" aria-hidden="true" decoding="async" />
       <span>แอดไลน์ @kruting</span>
     </a>
   </nav>
@@ -2881,7 +3274,7 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
     </button>
     <div class="lightbox-inner">
-      <img id="lightboxImg" src="assets/30.jpg" alt="ภาพผลงานครูติ้งโต๊ะจีน จ.เลย" />
+      <img id="lightboxImg" src="assets/opt/30.jpg" alt="ภาพผลงานครูติ้งโต๊ะจีน จ.เลย" decoding="async" />
       <div class="lightbox-meta">
         <span id="lightboxCaption"></span>
         <span class="lightbox-counter tabular" id="lightboxCounter" hidden></span>
@@ -2898,7 +3291,7 @@
         price: 1400,
         title: 'โต๊ะจีนราคา 1,400 บาท',
         sub: 'อาหาร 7 รายการ (เลือกเมนูในแต่ละจานได้)',
-        img: 'assets/1.jpg',
+        img: 'assets/opt/1.jpg',
         courses: [
           'ข้าวเกรียบ',
           'ออเดิร์ฟจีน',
@@ -2913,7 +3306,7 @@
         price: 1600,
         title: 'โต๊ะจีนราคา 1,600 บาท',
         sub: 'อาหาร 8 รายการ (เลือกเมนูในแต่ละจานได้)',
-        img: 'assets/16.jpg',
+        img: 'assets/opt/16.jpg',
         courses: [
           'ข้าวเกรียบ / หมี่กรอบ',
           'ออเดิร์ฟจีน',
@@ -2929,7 +3322,7 @@
         price: 1800,
         title: 'โต๊ะจีนราคา 1,800 บาท',
         sub: 'อาหาร 8 รายการ — ชุดยอดนิยมของทางร้าน',
-        img: 'assets/3.jpg',
+        img: 'assets/opt/3.jpg',
         courses: [
           'ข้าวเกรียบ / หมี่กรอบ',
           'ออเดิร์ฟจีน / ออเดิร์ฟอีสาน',
@@ -2945,7 +3338,7 @@
         price: 2200,
         title: 'โต๊ะจีนราคา 2,200 บาท',
         sub: 'อาหาร 9 รายการ (เลือกเมนูในแต่ละจานได้)',
-        img: 'assets/13.jpg',
+        img: 'assets/opt/13.jpg',
         courses: [
           'ข้าวเกรียบ / หมี่กรอบ',
           'ออเดิร์ฟจีน / ออเดิร์ฟทะเล',
@@ -2962,7 +3355,7 @@
         price: 2400,
         title: 'โต๊ะจีนราคา 2,400 บาท',
         sub: 'อาหาร 9 รายการ — ชุดพรีเมียมจัดเต็ม',
-        img: 'assets/10.jpg',
+        img: 'assets/opt/10.jpg',
         courses: [
           'หมี่กรอบ',
           'ออเดิร์ฟทะเล / ออเดิร์ฟอีสาน',
@@ -2985,44 +3378,44 @@
       dessert: ['รวมมิตรกะทิสด', 'เฉาก๊วย', 'สาคู-เผือก-ข้าวโพด', 'ทับทิมกรอบ', 'ลอดช่อง']
     };
 
-    // All 29 gallery/banner assets + logoWeb.png + krutingline.png + favicon.ico = 32/32 extracted files
+    // All 29 gallery/banner optimized assets in assets/opt/ (+ logos, QR & favicon)
     const GALLERY_ITEMS = [
       // Banquet & Setup (10)
-      { src: 'assets/30.jpg', title: 'จัดโต๊ะจีนกลางแจ้งใต้ร่มไม้ ผ้าคลุมขาวโบว์ทอง', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่', highlight: true, lead: true },
-      { src: 'assets/4.jpg', title: 'บรรยากาศการจัดโต๊ะจีนในห้องประชุม', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่', highlight: true },
-      { src: 'assets/5.jpg', title: 'จัดเตรียมโต๊ะและอุปกรณ์รับรองแขก', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่', highlight: true },
-      { src: 'assets/2.jpg', title: 'ภาพผลงานจัดเลี้ยงโต๊ะจีนกลางแจ้ง', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่', highlight: true },
-      { src: 'assets/11.jpg', title: 'การจัดโต๊ะและเก้าอี้ผูกโบว์ครบชุด', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่', highlight: true },
-      { src: 'assets/15.jpg', title: 'ตัวอย่างมาตรฐานการจัดโต๊ะจีน', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่' },
-      { src: 'assets/19.jpg', title: 'บรรยากาศงานเลี้ยงโต๊ะจีน จ.เลย', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่' },
-      { src: 'assets/25.jpg', title: 'จัดเลี้ยงโต๊ะจีนพร้อมบริการเสิร์ฟ', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่' },
-      { src: 'assets/23.jpg', title: 'ผลงานการจัดเลี้ยงโต๊ะจีนครูติ้ง', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่' },
-      { src: 'assets/18.jpg', title: 'บรรยากาศหน้างานและอาหารจัดเลี้ยง', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่' },
+      { src: 'assets/opt/30.jpg', title: 'จัดโต๊ะจีนกลางแจ้งใต้ร่มไม้ ผ้าคลุมขาวโบว์ทอง', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่', highlight: true, lead: true },
+      { src: 'assets/opt/4.jpg', title: 'บรรยากาศการจัดโต๊ะจีนในห้องประชุม', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่', highlight: true },
+      { src: 'assets/opt/5.jpg', title: 'จัดเตรียมโต๊ะและอุปกรณ์รับรองแขก', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่', highlight: true },
+      { src: 'assets/opt/2.jpg', title: 'ภาพผลงานจัดเลี้ยงโต๊ะจีนกลางแจ้ง', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่', highlight: true },
+      { src: 'assets/opt/11.jpg', title: 'การจัดโต๊ะและเก้าอี้ผูกโบว์ครบชุด', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่', highlight: true },
+      { src: 'assets/opt/15.jpg', title: 'ตัวอย่างมาตรฐานการจัดโต๊ะจีน', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่' },
+      { src: 'assets/opt/19.jpg', title: 'บรรยากาศงานเลี้ยงโต๊ะจีน จ.เลย', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่' },
+      { src: 'assets/opt/25.jpg', title: 'จัดเลี้ยงโต๊ะจีนพร้อมบริการเสิร์ฟ', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่' },
+      { src: 'assets/opt/23.jpg', title: 'ผลงานการจัดเลี้ยงโต๊ะจีนครูติ้ง', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่' },
+      { src: 'assets/opt/18.jpg', title: 'บรรยากาศหน้างานและอาหารจัดเลี้ยง', cat: 'banquet', catLabel: 'โต๊ะจีนและสถานที่' },
 
       // Food Dishes (11)
-      { src: 'assets/1.jpg', title: 'สลัดกุ้งทอดผักผลไม้ (ชุด 1,400 บ.)', cat: 'food', catLabel: 'เมนูอาหาร', highlight: true },
-      { src: 'assets/16.jpg', title: 'ยำรวมทะเลหมูยอสดใหม่ (ชุด 1,600 บ.)', cat: 'food', catLabel: 'เมนูอาหาร' },
-      { src: 'assets/3.jpg', title: 'เมนูโต๊ะจีนยอดนิยม (ชุด 1,800 บ.)', cat: 'food', catLabel: 'เมนูอาหาร', highlight: true },
-      { src: 'assets/13.jpg', title: 'ยำรสแซ่บเครื่องแน่น (ชุด 2,200 บ.)', cat: 'food', catLabel: 'เมนูอาหาร' },
-      { src: 'assets/10.jpg', title: 'เมนูพิเศษโต๊ะจีนพรีเมียม (ชุด 2,400 บ.)', cat: 'food', catLabel: 'เมนูอาหาร', highlight: true },
-      { src: 'assets/14.jpg', title: 'ปลาทอดสมุนไพรสด', cat: 'food', catLabel: 'เมนูอาหาร' },
-      { src: 'assets/28.jpg', title: 'ปลาทอดลุยสวนเครื่องสมุนไพร', cat: 'food', catLabel: 'เมนูอาหาร' },
-      { src: 'assets/7.jpg', title: 'เมนูอาหารโต๊ะจีนปรุงสดใหม่', cat: 'food', catLabel: 'เมนูอาหาร' },
-      { src: 'assets/8.jpg', title: 'อาหารจัดเลี้ยงครูติ้งโต๊ะจีน', cat: 'food', catLabel: 'เมนูอาหาร' },
-      { src: 'assets/12.jpg', title: 'เมนูจานหลักโต๊ะจีน', cat: 'food', catLabel: 'เมนูอาหาร' },
-      { src: 'assets/1_copy.jpg', title: 'ตัวอย่างการจัดเสิร์ฟเมนูอาหาร', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'assets/opt/1.jpg', title: 'สลัดกุ้งทอดผักผลไม้ (ชุด 1,400 บ.)', cat: 'food', catLabel: 'เมนูอาหาร', highlight: true },
+      { src: 'assets/opt/16.jpg', title: 'ยำรวมทะเลหมูยอสดใหม่ (ชุด 1,600 บ.)', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'assets/opt/3.jpg', title: 'เมนูโต๊ะจีนยอดนิยม (ชุด 1,800 บ.)', cat: 'food', catLabel: 'เมนูอาหาร', highlight: true },
+      { src: 'assets/opt/13.jpg', title: 'ยำรสแซ่บเครื่องแน่น (ชุด 2,200 บ.)', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'assets/opt/10.jpg', title: 'เมนูพิเศษโต๊ะจีนพรีเมียม (ชุด 2,400 บ.)', cat: 'food', catLabel: 'เมนูอาหาร', highlight: true },
+      { src: 'assets/opt/14.jpg', title: 'ปลาทอดสมุนไพรสด', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'assets/opt/28.jpg', title: 'ปลาทอดลุยสวนเครื่องสมุนไพร', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'assets/opt/7.jpg', title: 'เมนูอาหารโต๊ะจีนปรุงสดใหม่', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'assets/opt/8.jpg', title: 'อาหารจัดเลี้ยงครูติ้งโต๊ะจีน', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'assets/opt/12.jpg', title: 'เมนูจานหลักโต๊ะจีน', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'assets/opt/1_copy.jpg', title: 'ตัวอย่างการจัดเสิร์ฟเมนูอาหาร', cat: 'food', catLabel: 'เมนูอาหาร' },
 
       // Monk Catering (4)
-      { src: 'assets/1.png', title: 'ชุดอาหารเลี้ยงพระจัดเรียบร้อย', cat: 'monk', catLabel: 'อาหารเลี้ยงพระ', highlight: true },
-      { src: 'assets/6.jpg', title: 'บริการจัดเลี้ยงอาหารพระสงฆ์', cat: 'monk', catLabel: 'อาหารเลี้ยงพระ' },
-      { src: 'assets/31.jpg', title: 'ชุดอาหารเลี้ยงพระพร้อมถวาย', cat: 'monk', catLabel: 'อาหารเลี้ยงพระ' },
-      { src: 'assets/32.jpg', title: 'ภาพงานบุญและอาหารเลี้ยงพระ', cat: 'monk', catLabel: 'อาหารเลี้ยงพระ' },
+      { src: 'assets/opt/1_png.jpg', title: 'ชุดอาหารเลี้ยงพระจัดเรียบร้อย', cat: 'monk', catLabel: 'อาหารเลี้ยงพระ', highlight: true },
+      { src: 'assets/opt/6.jpg', title: 'บริการจัดเลี้ยงอาหารพระสงฆ์', cat: 'monk', catLabel: 'อาหารเลี้ยงพระ' },
+      { src: 'assets/opt/31.jpg', title: 'ชุดอาหารเลี้ยงพระพร้อมถวาย', cat: 'monk', catLabel: 'อาหารเลี้ยงพระ' },
+      { src: 'assets/opt/32.jpg', title: 'ภาพงานบุญและอาหารเลี้ยงพระ', cat: 'monk', catLabel: 'อาหารเลี้ยงพระ' },
 
       // Original Promotional Banners (4)
-      { src: 'assets/krutingfood3.png', title: 'ป้ายแนะนำเมนูอาหารครูติ้ง', cat: 'banner', catLabel: 'แบนเนอร์เดิม' },
-      { src: 'assets/krutingfood5.png', title: 'แบนเนอร์ประชาสัมพันธ์ครูติ้ง (ชุดที่ 1)', cat: 'banner', catLabel: 'แบนเนอร์เดิม', banner: true },
-      { src: 'assets/krutingfood4.png', title: 'แบนเนอร์ประชาสัมพันธ์ครูติ้ง (ชุดที่ 2)', cat: 'banner', catLabel: 'แบนเนอร์เดิม', banner: true },
-      { src: 'assets/krutingfood2.png', title: 'แบนเนอร์ประชาสัมพันธ์ครูติ้ง (ชุดที่ 3)', cat: 'banner', catLabel: 'แบนเนอร์เดิม', banner: true }
+      { src: 'assets/opt/krutingfood3_png.jpg', title: 'ป้ายแนะนำเมนูอาหารครูติ้ง', cat: 'banner', catLabel: 'แบนเนอร์เดิม' },
+      { src: 'assets/opt/krutingfood5_png.jpg', title: 'แบนเนอร์ประชาสัมพันธ์ครูติ้ง (ชุดที่ 1)', cat: 'banner', catLabel: 'แบนเนอร์เดิม', banner: true },
+      { src: 'assets/opt/krutingfood4_png.jpg', title: 'แบนเนอร์ประชาสัมพันธ์ครูติ้ง (ชุดที่ 2)', cat: 'banner', catLabel: 'แบนเนอร์เดิม', banner: true },
+      { src: 'assets/opt/krutingfood2_png.jpg', title: 'แบนเนอร์ประชาสัมพันธ์ครูติ้ง (ชุดที่ 3)', cat: 'banner', catLabel: 'แบนเนอร์เดิม', banner: true }
     ];
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3150,7 +3543,17 @@
       `).join('');
 
       document.querySelectorAll('.tier-tab').forEach(btn => {
-        btn.setAttribute('aria-selected', Number(btn.dataset.tier) === activeTier ? 'true' : 'false');
+        const selected = Number(btn.dataset.tier) === activeTier;
+        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        if (selected && window.innerWidth <= 767) {
+          const strip = btn.parentElement;
+          const targetLeft = btn.offsetLeft - (strip.clientWidth - btn.clientWidth) / 2;
+          if (isInitial) {
+            strip.scrollLeft = Math.max(0, targetLeft);
+          } else {
+            strip.scrollTo({ left: Math.max(0, targetLeft), behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          }
+        }
       });
       updateEstimate();
     }
@@ -3189,7 +3592,7 @@
         const delay = Math.min(idx * 30, 240);
         return `
           <article class="gallery-tile ${isLead ? 'is-lead' : ''} ${isBanner ? 'is-banner' : ''}" data-gallery-idx="${idx}" tabindex="0" role="button" aria-label="ดูภาพขนาดเต็ม: ${item.title}" style="--tile-delay: ${delay}ms;">
-            <img src="${item.src}" alt="${item.title}" loading="${idx < 6 ? 'eager' : 'lazy'}" />
+            <img src="${item.src}" alt="${item.title}" loading="${idx < 6 ? 'eager' : 'lazy'}" decoding="async" />
             <div class="gallery-tile-overlay">
               <span class="gallery-tile-cat">${item.catLabel}</span>
               <span class="gallery-tile-title">${item.title}</span>
@@ -3337,9 +3740,66 @@
       });
     });
 
-    // Bind Buffet Events
+    // Bind Buffet Events & Buffet Estimator
     document.querySelectorAll('[data-buffet]').forEach(btn => {
       btn.addEventListener('click', () => renderBuffet(btn.dataset.buffet));
+    });
+
+    function updateBuffetEstimate() {
+      const guests = Math.max(10, Math.min(1000, parseInt(document.getElementById('buffetGuests').value, 10) || 10));
+      const savory = Math.max(1, Math.min(10, parseInt(document.getElementById('buffetSavory').value, 10) || 1));
+      const dessert = Math.max(0, Math.min(5, parseInt(document.getElementById('buffetDessert').value, 10) || 0));
+      const perHead = savory * 50 + dessert * 30;
+      const total = guests * perHead;
+      document.getElementById('buffetPerHead').textContent = `ประมาณ ${perHead.toLocaleString('th-TH')} บาท / ท่าน (คาว ${savory} • หวาน ${dessert})`;
+      document.getElementById('buffetTotalEstimate').textContent = `${total.toLocaleString('th-TH')} บาท`;
+    }
+
+    function bindBuffetStepper(decId, incId, inputId, min, max, step) {
+      const input = document.getElementById(inputId);
+      document.getElementById(decId).addEventListener('click', () => {
+        input.value = Math.max(min, (parseInt(input.value, 10) || min) - step);
+        updateBuffetEstimate();
+      });
+      document.getElementById(incId).addEventListener('click', () => {
+        input.value = Math.min(max, (parseInt(input.value, 10) || min) + step);
+        updateBuffetEstimate();
+      });
+      input.addEventListener('input', updateBuffetEstimate);
+    }
+
+    bindBuffetStepper('decBuffetGuests', 'incBuffetGuests', 'buffetGuests', 10, 1000, 10);
+    bindBuffetStepper('decBuffetSavory', 'incBuffetSavory', 'buffetSavory', 1, 10, 1);
+    bindBuffetStepper('decBuffetDessert', 'incBuffetDessert', 'buffetDessert', 0, 5, 1);
+
+    const copyBuffetBtn = document.getElementById('copyBuffetBtn');
+    const copyBuffetLabel = document.getElementById('copyBuffetLabel');
+    copyBuffetBtn.addEventListener('click', async () => {
+      const guests = Math.max(10, parseInt(document.getElementById('buffetGuests').value, 10) || 10);
+      const savory = Math.max(1, parseInt(document.getElementById('buffetSavory').value, 10) || 1);
+      const dessert = Math.max(0, parseInt(document.getElementById('buffetDessert').value, 10) || 0);
+      const perHead = savory * 50 + dessert * 30;
+      const total = guests * perHead;
+      const summary = [
+        'สวัสดีครับ/ค่ะ สนใจสอบถามคิวจัดบุฟเฟต์ครูติ้ง จ.เลย',
+        `- จำนวนแขก: ประมาณ ${guests.toLocaleString('th-TH')} ท่าน`,
+        `- เมนูอาหารคาว ${savory} รายการ (50 บ./ท่าน/เมนู) + ของหวาน ${dessert} รายการ (30 บ./ท่าน/เมนู)`,
+        `- เฉลี่ย ${perHead.toLocaleString('th-TH')} บาท/ท่าน • ยอดประมาณการรวม ${total.toLocaleString('th-TH')} บาท`,
+        'วันจัดงาน / สถานที่ใน จ.เลย: '
+      ].join('\n');
+
+      const copied = await copyText(summary);
+      if (copied) {
+        copyBuffetBtn.classList.add('is-copied');
+        copyBuffetLabel.textContent = 'คัดลอกสรุปแล้ว';
+        showToast('คัดลอกสรุปบุฟเฟต์แล้ว — เปิด LINE วางส่งได้เลย');
+        setTimeout(() => {
+          copyBuffetBtn.classList.remove('is-copied');
+          copyBuffetLabel.textContent = 'คัดลอกสรุปบุฟเฟต์ส่ง LINE';
+        }, 2200);
+      } else {
+        showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาลองใหม่อีกครั้ง');
+      }
     });
 
     // Bind Gallery Events
@@ -3418,9 +3878,10 @@
       }
     }, { passive: true });
 
-    // Mobile navigation drawer & Quick Bar visibility sync
+    // Mobile navigation drawer, Backdrop & Quick Bar visibility sync
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileDrawer = document.getElementById('mobileDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
     const mobileQuickBar = document.getElementById('mobileQuickBar');
 
     function syncMobileQuickBar() {
@@ -3429,17 +3890,27 @@
       mobileQuickBar.classList.toggle('is-hidden', shouldHide);
     }
 
-    mobileMenuBtn.addEventListener('click', () => {
-      const isOpen = mobileDrawer.classList.toggle('open');
-      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    function setMobileDrawer(open) {
+      mobileDrawer.classList.toggle('open', open);
+      drawerBackdrop.classList.toggle('open', open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      if (!lightbox.classList.contains('open')) {
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
       syncMobileQuickBar();
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      setMobileDrawer(!mobileDrawer.classList.contains('open'));
     });
+    drawerBackdrop.addEventListener('click', () => setMobileDrawer(false));
     mobileDrawer.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileDrawer.classList.remove('open');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-        syncMobileQuickBar();
-      });
+      link.addEventListener('click', () => setMobileDrawer(false));
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+        setMobileDrawer(false);
+      }
     });
 
     // Header scroll elevation + reading progress bar
@@ -3501,6 +3972,7 @@
     // Init
     renderPackage(1800, true);
     renderBuffet('larb');
+    updateBuffetEstimate();
     renderGallery('featured');
   </script>
 </body>
