@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ครูติ้งโต๊ะจีน จ.เลย — บริการรับจัดโต๊ะจีน บุฟเฟต์ และอาหารเลี้ยงพระ</title>
+  <meta name="description" content="ครูติ้งโต๊ะจีน จ.เลย บริการรับจัดโต๊ะจีน บุฟเฟต์ และอาหารเลี้ยงพระในจังหวัดเลย อร่อย สะอาด จัดโต๊ะผ้าคลุมผูกโบว์ครบชุดทุกราคา โทร 087-8587665" />
+  <link rel="icon" href="https://www.krutingfood.com/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson-deep: #600C0C;
+      --crimson-primary: #881414;
+      --crimson-active: #A61B1B;
+      --crimson-soft: #F8ECEC;
+      --crimson-tint: #F3E2E2;
+      --gold: #C9961A;
+      --gold-soft: #FBF4E2;
+      --canvas: #FAF7F5;
+      --surface: #FFFFFF;
+      --surface-warm: #F4EFEA;
+      --ink: #1F1616;
+      --ink-secondary: #584747;
+      --ink-muted: #7C6A6A;
+      --line: rgba(96, 12, 12, 0.12);
+      --line-strong: rgba(96, 12, 12, 0.24);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-soft: 0 12px 32px rgba(48, 12, 12, 0.08);
+      --shadow-elevated: 0 20px 48px rgba(48, 12, 12, 0.14);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --container: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--canvas);
+      color: var(--ink);
+    }
+
+    body {
+      font-family: 'Noto Sans Thai', sans-serif;
+      line-height: 1.68;
+      color: var(--ink);
+      background-color: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: var(--crimson-primary);
+      color: #FFFFFF;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--surface-warm);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(136, 20, 20, 0.35);
+      border-radius: 999px;
+      border: 2px solid var(--surface-warm);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--crimson-primary);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--crimson-primary);
+      outline-offset: 3px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      text-underline-offset: 4px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Noto Serif Thai', serif;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 78px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid var(--line-strong);
+      padding: 4px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .brand-name {
+      font-family: 'Noto Serif Thai', serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--crimson-deep);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--crimson-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s var(--ease-out);
+    }
+
+    .nav-links a:hover {
+      color: var(--crimson-primary);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--crimson-deep);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      transition: background 0.2s var(--ease-out);
+    }
+
+    .phone-link:hover {
+      background: var(--crimson-soft);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--crimson-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--crimson-primary);
+      border-color: var(--line-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-primary);
+    }
+
+    .btn-light {
+      background: #FFFFFF;
+      color: var(--crimson-deep);
+    }
+
+    .btn-light:hover {
+      background: var(--gold-soft);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.88rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--crimson-deep);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 68px;
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--canvas) 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 3.6vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--crimson-deep);
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      font-size: 1.06rem;
+      color: var(--ink-secondary);
+      max-width: 52ch;
+      margin-bottom: 30px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hero-fact-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .hero-fact-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hero-media {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .hero-photo-main {
+      grid-column: 1 / -1;
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: var(--surface-warm);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-photo-main img,
+    .hero-photo-sub img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+
+    .hero-photo-main:hover img,
+    .hero-photo-sub:hover img {
+      transform: scale(1.03);
+    }
+
+    .hero-photo-caption {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background: rgba(31, 22, 22, 0.78);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    .hero-photo-sub {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-warm);
+      position: relative;
+    }
+
+    /* Trust Band */
+    .trust-band {
+      background: var(--crimson-deep);
+      color: #FAF3F3;
+      padding: 56px 0;
+    }
+
+    .trust-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 32px;
+    }
+
+    .trust-header h2 {
+      font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .trust-header p {
+      color: #E7D2D2;
+      font-size: 0.95rem;
+      max-width: 44ch;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .trust-item {
+      padding-top: 16px;
+      border-top: 2px solid var(--gold);
+    }
+
+    .trust-item h3 {
+      font-size: 1.06rem;
+      color: #FFFFFF;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .trust-item p {
+      font-size: 0.9rem;
+      color: #DFC6C6;
+      line-height: 1.65;
+    }
+
+    /* Section Base */
+    .section {
+      padding: 84px 0;
+    }
+
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+      font-weight: 700;
+      color: var(--crimson-deep);
+      line-height: 1.28;
+    }
+
+    .section-lead {
+      color: var(--ink-secondary);
+      font-size: 1rem;
+      max-width: 58ch;
+      margin-top: 8px;
+    }
+
+    .deposit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      color: var(--crimson-deep);
+      font-weight: 600;
+    }
+
+    /* Packages Interactive Showcase */
+    .tier-selector {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .tier-tab {
+      text-align: left;
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+      position: relative;
+    }
+
+    .tier-tab:hover {
+      border-color: var(--crimson-primary);
+      transform: translateY(-2px);
+    }
+
+    .tier-tab[aria-selected="true"] {
+      background: var(--crimson-deep);
+      border-color: var(--crimson-deep);
+      color: #FFFFFF;
+    }
+
+    .tier-tab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tier-dishes {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .tier-tab[aria-selected="true"] .tier-dishes {
+      color: #E7C8C8;
+    }
+
+    .tier-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #7D5B09;
+    }
+
+    .tier-tab[aria-selected="true"] .tier-tag {
+      background: var(--gold);
+      color: #1F1616;
+    }
+
+    .tier-price {
+      font-family: 'Noto Serif Thai', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--crimson-deep);
+      line-height: 1.2;
+    }
+
+    .tier-tab[aria-selected="true"] .tier-price {
+      color: #FFFFFF;
+    }
+
+    .tier-unit {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .tier-tab[aria-selected="true"] .tier-unit {
+      color: #E7C8C8;
+    }
+
+    .package-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.2fr);
+      gap: 36px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      align-items: start;
+    }
+
+    .package-visual {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-warm);
+    }
+
+    .package-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .package-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .package-detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .package-detail-head h3 {
+      font-size: 1.6rem;
+      color: var(--crimson-deep);
+    }
+
+    .package-detail-sub {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .course-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .course-row {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(96, 12, 12, 0.07);
+      align-items: baseline;
+    }
+
+    .course-row:last-child {
+      border-bottom: none;
+    }
+
+    .course-num {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--crimson-primary);
+    }
+
+    .course-name {
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    /* Quick Calculator Strip inside Package Stage */
+    .estimator-bar {
+      background: var(--canvas);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .estimator-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .estimator-controls label {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+
+    .stepper button {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--crimson-deep);
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .stepper button:hover {
+      background: var(--crimson-soft);
+    }
+
+    .stepper input {
+      width: 52px;
+      height: 34px;
+      border: none;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      text-align: center;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .estimator-total {
+      text-align: right;
+    }
+
+    .estimator-total-label {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .estimator-total-value {
+      font-family: 'Noto Serif Thai', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--crimson-deep);
+    }
+
+    /* All 5 Package Overview Strip */
+    .package-thumbs {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .package-thumb-item {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.2s var(--ease-out);
+    }
+
+    .package-thumb-item.active,
+    .package-thumb-item:hover {
+      border-color: var(--crimson-primary);
+    }
+
+    .package-thumb-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .package-thumb-cap {
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Buffet Section */
+    .buffet-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .buffet-pricing-box {
+      padding: 24px;
+      background: var(--canvas);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+
+    .buffet-rates {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .rate-value {
+      font-family: 'Noto Serif Thai', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--crimson-deep);
+    }
+
+    .rate-desc {
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+
+    .buffet-note {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .buffet-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .buffet-photos figure {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-warm);
+    }
+
+    .buffet-photos img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .buffet-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--crimson-primary);
+      color: var(--crimson-primary);
+    }
+
+    .filter-pill.active {
+      background: var(--crimson-primary);
+      border-color: var(--crimson-primary);
+      color: #FFFFFF;
+    }
+
+    .buffet-dish-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      padding: 24px;
+      background: var(--canvas);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+    }
+
+    .buffet-dish-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: var(--ink);
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(96, 12, 12, 0.06);
+    }
+
+    .buffet-dish-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--crimson-primary);
+      flex-shrink: 0;
+    }
+
+    /* Gallery */
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .gallery-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      cursor: zoom-in;
+      transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--crimson-primary);
+    }
+
+    .gallery-card.featured {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .gallery-card.wide {
+      grid-column: span 2;
+    }
+
+    .gallery-card-media {
+      aspect-ratio: 4 / 3;
+      background: var(--surface-warm);
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .gallery-card.featured .gallery-card-media {
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+
+    .gallery-card.portrait .gallery-card-media {
+      aspect-ratio: 4 / 3;
+    }
+
+    .gallery-card.banner-wide .gallery-card-media {
+      aspect-ratio: 27 / 10;
+      background: #FFFFFF;
+    }
+
+    .gallery-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease-out);
+    }
+
+    .gallery-card.banner-wide .gallery-card-media img {
+      object-fit: contain;
+    }
+
+    .gallery-card:hover .gallery-card-media img {
+      transform: scale(1.04);
+    }
+
+    .gallery-card-footer {
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .gallery-card-title {
+      color: var(--ink);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .gallery-card-cat {
+      color: var(--crimson-primary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Monk Catering Callout */
+    .monk-strip {
+      margin-top: 32px;
+      padding: 24px 28px;
+      border-radius: var(--radius-md);
+      background: var(--crimson-soft);
+      border: 1px solid var(--line-strong);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .monk-strip h3 {
+      font-size: 1.15rem;
+      color: var(--crimson-deep);
+      margin-bottom: 4px;
+    }
+
+    .monk-strip p {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      max-width: 68ch;
+    }
+
+    /* Contact & LINE Section */
+    .contact-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .contact-info {
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+      color: var(--crimson-deep);
+      margin-bottom: 12px;
+    }
+
+    .contact-info > p {
+      color: var(--ink-secondary);
+      margin-bottom: 28px;
+      max-width: 48ch;
+    }
+
+    .contact-channels {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .channel-box {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      transition: border-color 0.2s var(--ease-out);
+    }
+
+    .channel-box:hover {
+      border-color: var(--crimson-primary);
+    }
+
+    .channel-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .channel-value {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--crimson-deep);
+    }
+
+    .contact-service-area {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-qr-panel {
+      background: var(--crimson-deep);
+      color: #FFFFFF;
+      padding: 44px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .qr-frame {
+      width: 210px;
+      height: 210px;
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin: 20px 0 18px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .contact-qr-panel h3 {
+      font-size: 1.35rem;
+      color: #FFFFFF;
+    }
+
+    .contact-qr-panel p {
+      font-size: 0.9rem;
+      color: #E7CECE;
+      max-width: 28ch;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #1A1212;
+      color: #E2D7D7;
+      padding: 60px 0 36px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr auto;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      align-items: start;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 5px;
+      flex-shrink: 0;
+    }
+
+    .footer-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .footer-brand-name {
+      font-family: 'Noto Serif Thai', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .footer-desc {
+      font-size: 0.9rem;
+      color: #BDB0B0;
+      max-width: 36ch;
+    }
+
+    .footer-col h4 {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #D2C5C5;
+    }
+
+    .footer-list a:hover {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .footer-qr {
+      width: 112px;
+      background: #FFFFFF;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+
+    .footer-qr img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+    }
+
+    .footer-qr span {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--crimson-deep);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: #9A8C8C;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 12, 12, 0.9);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 980px;
+      width: 100%;
+      position: relative;
+      text-align: center;
+    }
+
+    .lightbox-inner img {
+      max-height: 80vh;
+      width: auto;
+      margin: 0 auto;
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+    }
+
+    .lightbox-caption {
+      margin-top: 14px;
+      color: #F3EAEA;
+      font-size: 0.95rem;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-close:hover {
+      background: var(--crimson-primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .package-stage,
+      .buffet-layout,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tier-selector,
+      .package-thumbs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .phone-link {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 36px 0 48px;
+      }
+
+      .hero-facts,
+      .trust-grid,
+      .contact-channels,
+      .buffet-dish-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tier-selector,
+      .package-thumbs,
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gallery-card.featured,
+      .gallery-card.wide {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+
+      .gallery-card.featured .gallery-card-media {
+        aspect-ratio: 16 / 10;
+      }
+
+      .package-stage,
+      .contact-info {
+        padding: 24px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-logo-wrap">
+          <img src="https://www.krutingfood.com/logoWeb.png" alt="โลโก้ครูติ้งโต๊ะจีน จ.เลย" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ครูติ้งโต๊ะจีน จ.เลย</span>
+          <span class="brand-sub">รับจัดโต๊ะจีน บุฟเฟต์ และอาหารเลี้ยงพระ</span>
+        </span>
+      </a>
+
+      <nav aria-label="เมนูหลัก">
+        <ul class="nav-links">
+          <li><a href="#top">หน้าหลัก</a></li>
+          <li><a href="#packages">แพ็กเกจโต๊ะจีน</a></li>
+          <li><a href="#buffet">บุฟเฟต์</a></li>
+          <li><a href="#gallery">ผลงานและภาพทั้งหมด</a></li>
+          <li><a href="#contact">ติดต่อเรา</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="tel:0878587665" class="phone-link tabular" aria-label="โทร 087-8587665">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          087-8587665
+        </a>
+        <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=nrl8017j" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          แอดไลน์ @kruting
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">บริการรับจัดโต๊ะจีนและบุฟเฟต์ มาตรฐานความอร่อยคู่จังหวัดเลย</h1>
+          <p class="hero-desc">
+            ครูติ้งจัดให้อร่อยคุ้มทุกเมนู สะอาด ถูกปากแน่นอน พร้อมจัดโต๊ะ เก้าอี้ ผ้าคลุม ผูกโบว์ จานชามและอุปกรณ์ครบชุดทุกราคา ดูแลครบทั้งงานมงคล งานสังสรรค์ และงานเลี้ยงพระทั่วจังหวัดเลย
+          </p>
+          <div class="hero-cta-group">
+            <a href="#packages" class="btn btn-primary">ดูแพ็กเกจโต๊ะจีน เริ่ม 1,400 บาท</a>
+            <a href="#buffet" class="btn btn-outline">เลือกเมนูบุฟเฟต์ 62 รายการ</a>
+          </div>
+          <div class="hero-facts">
+            <div>
+              <div class="hero-fact-label">ขนาดโต๊ะมาตรฐาน</div>
+              <div class="hero-fact-value tabular">8 ท่าน / โต๊ะ (120 ซม.)</div>
+            </div>
+            <div>
+              <div class="hero-fact-label">อุปกรณ์จัดเลี้ยง</div>
+              <div class="hero-fact-value">รวมผ้าคลุมและโบว์ทุกราคา</div>
+            </div>
+            <div>
+              <div class="hero-fact-label">บริการพิเศษ</div>
+              <div class="hero-fact-value">ฟรีชุดพระพุทธ-เจ้าที่</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <figure class="hero-photo-main">
+            <img src="https://www.krutingfood.com/30.jpg" alt="บรรยากาศจัดโต๊ะจีนกลางแจ้งของครูติ้งโต๊ะจีน จ.เลย โต๊ะคลุมผ้าขาวและเก้าอี้ผูกโบว์ทอง" />
+          </figure>
+          <figure class="hero-photo-sub">
+            <img src="https://www.krutingfood.com/13.jpg" alt="เมนูยำและอาหารโต๊ะจีนครูติ้ง จ.เลย" />
+          </figure>
+          <figure class="hero-photo-sub">
+            <img src="https://www.krutingfood.com/16.jpg" alt="เมนูยำรวมทะเลหมูยอสดใหม่" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Standards Band -->
+    <section class="trust-band" aria-label="มาตรฐานบริการครูติ้งโต๊ะจีน">
+      <div class="container">
+        <div class="trust-header">
+          <h2>ความใส่ใจมาตรฐานเดียวกันทุกราคา</h2>
+          <p>ไม่ว่าจะเลือกแพ็กเกจโต๊ะจีนระดับใด หรือจัดเลี้ยงบุฟเฟต์ ทีมงานครูติ้งดูแลความสะอาด ความเรียบร้อย และรสชาติอย่างพิถีพิถันทุกขั้นตอน</p>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-item">
+            <h3>จัดโต๊ะ-เก้าอี้ครบชุดทุกราคา</h3>
+            <p>มีโต๊ะหน้ากว้าง 120 ซม. (นั่งได้ 8 ท่าน) เก้าอี้ จาน ถ้วย ช้อน ตะเกียบ ผ้าคลุมโต๊ะ และผ้าคลุมเก้าอี้ผูกโบว์สวยงามสะอาดเรียบร้อย</p>
+          </article>
+          <article class="trust-item">
+            <h3>อร่อย สะอาด ถูกปากแน่นอน</h3>
+            <p>ปรุงสดใหม่ทุกงาน เลือกสลับรายการอาหารในแต่ละจานได้ตามแพ็กเกจ เพื่อให้เหมาะกับแขกผู้มีเกียรติในงานของคุณ</p>
+          </article>
+          <article class="trust-item">
+            <h3>ฟรี ชุดถวายพระพุทธและเจ้าที่</h3>
+            <p>บริการจัดข้าวและอาหารพระพุทธ เจ้าที่ ศาลพระภูมิ เป็นถ้วยเล็กๆ ให้ฟรี ไม่คิดค่าบริการเพิ่มเติม สำหรับงานเลี้ยงพระ 9 รูปแนะนำจัด 2 โต๊ะ</p>
+          </article>
+          <article class="trust-item">
+            <h3>ดูแลบริการเสิร์ฟเครื่องดื่มให้ถึงโต๊ะ</h3>
+            <p>เจ้าภาพสามารถเตรียมชุดน้ำดื่มเองได้อย่างยืดหยุ่น โดยทีมงานครูติ้งพร้อมดูแลบริการเสิร์ฟวางให้ครบทุกโต๊ะตลอดงาน</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chinese Banquet Packages -->
+    <section id="packages" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">แพ็กเกจโต๊ะจีน 5 ระดับราคา</h2>
+            <p class="section-lead">เลือกดูรายการอาหารจริงในแต่ละชุดราคา ตั้งแต่ 1,400 ถึง 2,400 บาทต่อโต๊ะ พร้อมประมาณการงบประมาณเบื้องต้นได้ทันที</p>
+          </div>
+          <div class="deposit-badge tabular">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            มัดจำจองคิว 5,000 บาท • 1 โต๊ะนั่งได้ 8 ท่าน
+          </div>
+        </div>
+
+        <div class="tier-selector" role="tablist" aria-label="เลือกระดับราคาโต๊ะจีน">
+          <button class="tier-tab" role="tab" aria-selected="false" data-tier="1400">
+            <div class="tier-tab-top">
+              <span class="tier-dishes">7 รายการ</span>
+            </div>
+            <div class="tier-price tabular">1,400 <span class="tier-unit">บาท/โต๊ะ</span></div>
+          </button>
+          <button class="tier-tab" role="tab" aria-selected="false" data-tier="1600">
+            <div class="tier-tab-top">
+              <span class="tier-dishes">8 รายการ</span>
+            </div>
+            <div class="tier-price tabular">1,600 <span class="tier-unit">บาท/โต๊ะ</span></div>
+          </button>
+          <button class="tier-tab" role="tab" aria-selected="true" data-tier="1800">
+            <div class="tier-tab-top">
+              <span class="tier-dishes">8 รายการ</span>
+              <span class="tier-tag">ยอดนิยม</span>
+            </div>
+            <div class="tier-price tabular">1,800 <span class="tier-unit">บาท/โต๊ะ</span></div>
+          </button>
+          <button class="tier-tab" role="tab" aria-selected="false" data-tier="2200">
+            <div class="tier-tab-top">
+              <span class="tier-dishes">9 รายการ</span>
+            </div>
+            <div class="tier-price tabular">2,200 <span class="tier-unit">บาท/โต๊ะ</span></div>
+          </button>
+          <button class="tier-tab" role="tab" aria-selected="false" data-tier="2400">
+            <div class="tier-tab-top">
+              <span class="tier-dishes">9 รายการ</span>
+              <span class="tier-tag">พรีเมียม</span>
+            </div>
+            <div class="tier-price tabular">2,400 <span class="tier-unit">บาท/โต๊ะ</span></div>
+          </button>
+        </div>
+
+        <div class="package-stage" id="packageStage">
+          <div>
+            <div class="package-visual">
+              <img id="pkgImg" src="https://www.krutingfood.com/3.jpg" alt="ภาพอาหารโต๊ะจีนชุด 1,800 บาท" />
+            </div>
+            <div class="package-meta-bar">
+              <span>รวมโต๊ะ-เก้าอี้ ผ้าคลุม ผูกโบว์ จานชาม ช้อน ตะเกียบ</span>
+              <span class="tabular" style="font-weight:600; color:var(--crimson-deep);">เจ้าภาพเตรียมเครื่องดื่ม ร้านเสิร์ฟให้</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="package-detail-head">
+              <h3 id="pkgTitle" class="tabular">โต๊ะจีนราคา 1,800 บาท</h3>
+              <span id="pkgSub" class="package-detail-sub">อาหาร 8 รายการ (เลือกเมนูในแต่ละจานได้)</span>
+            </div>
+            <ol class="course-list" id="pkgCourses"></ol>
+            <div class="estimator-bar">
+              <div class="estimator-controls">
+                <label for="tableCount">จำนวนโต๊ะ:</label>
+                <div class="stepper">
+                  <button type="button" id="decTable" aria-label="ลดจำนวนโต๊ะ">−</button>
+                  <input type="number" id="tableCount" value="10" min="1" max="200" class="tabular" />
+                  <button type="button" id="incTable" aria-label="เพิ่มจำนวนโต๊ะ">+</button>
+                </div>
+                <span id="guestCount" class="tabular" style="font-size:0.86rem; color:var(--ink-muted);">(รองรับประมาณ 80 ท่าน)</span>
+              </div>
+              <div class="estimator-total">
+                <div class="estimator-total-label">ยอดประมาณการรวม</div>
+                <div class="estimator-total-value tabular" id="totalEstimate">18,000 บาท</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thumbnail strip of all 5 package dishes -->
+        <div class="package-thumbs" aria-label="ภาพตัวอย่างอาหารแต่ละแพ็กเกจ">
+          <div class="package-thumb-item" data-tier="1400">
+            <img src="https://www.krutingfood.com/1.jpg" alt="ชุดโต๊ะจีน 1,400 บาท" loading="lazy" />
+            <div class="package-thumb-cap tabular"><span>ชุด 1,400 บ.</span><span style="color:var(--ink-muted);font-weight:400;">7 จาน</span></div>
+          </div>
+          <div class="package-thumb-item" data-tier="1600">
+            <img src="https://www.krutingfood.com/16.jpg" alt="ชุดโต๊ะจีน 1,600 บาท" loading="lazy" />
+            <div class="package-thumb-cap tabular"><span>ชุด 1,600 บ.</span><span style="color:var(--ink-muted);font-weight:400;">8 จาน</span></div>
+          </div>
+          <div class="package-thumb-item active" data-tier="1800">
+            <img src="https://www.krutingfood.com/3.jpg" alt="ชุดโต๊ะจีน 1,800 บาท" loading="lazy" />
+            <div class="package-thumb-cap tabular"><span>ชุด 1,800 บ.</span><span style="color:var(--ink-muted);font-weight:400;">8 จาน</span></div>
+          </div>
+          <div class="package-thumb-item" data-tier="2200">
+            <img src="https://www.krutingfood.com/13.jpg" alt="ชุดโต๊ะจีน 2,200 บาท" loading="lazy" />
+            <div class="package-thumb-cap tabular"><span>ชุด 2,200 บ.</span><span style="color:var(--ink-muted);font-weight:400;">9 จาน</span></div>
+          </div>
+          <div class="package-thumb-item" data-tier="2400">
+            <img src="https://www.krutingfood.com/10.jpg" alt="ชุดโต๊ะจีน 2,400 บาท" loading="lazy" />
+            <div class="package-thumb-cap tabular"><span>ชุด 2,400 บ.</span><span style="color:var(--ink-muted);font-weight:400;">9 จาน</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buffet Section -->
+    <section id="buffet" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">บริการบุฟเฟต์ เลือกรายการอาหารได้เอง</h2>
+            <p class="section-lead">คำนวณราคาชัดเจนตามจำนวนแขกและจำนวนรายการอาหาร มีเมนูคาวและของหวานให้เลือกครบ 5 หมวด รวม 62 รายการ</p>
+          </div>
+          <a href="#contact" class="btn btn-outline btn-sm">สอบถามและคำนวณราคาบุฟเฟต์</a>
+        </div>
+
+        <div class="buffet-layout">
+          <div>
+            <div class="buffet-pricing-box">
+              <div class="buffet-rates">
+                <div>
+                  <div class="rate-value tabular">50 บาท</div>
+                  <div class="rate-desc">ต่อท่าน / 1 เมนูอาหารคาว</div>
+                </div>
+                <div>
+                  <div class="rate-value tabular">30 บาท</div>
+                  <div class="rate-desc">ต่อท่าน / 1 เมนูของหวาน</div>
+                </div>
+              </div>
+              <p class="buffet-note">
+                <strong>ราคานี้รวมค่าใช้จ่ายแล้ว:</strong> ข้าวสวย + ถ้วย จาน + ช้อนส้อม + อุปกรณ์ตักอาหารต่างๆ + น้ำดื่มในรูปแบบกดดื่มได้ <em>(ไม่รวมโต๊ะและเก้าอี้)</em>
+              </p>
+            </div>
+
+            <div class="buffet-photos">
+              <figure>
+                <img src="https://www.krutingfood.com/14.jpg" alt="ปลาทอดสมุนไพร ครูติ้งโต๊ะจีน" loading="lazy" />
+              </figure>
+              <figure>
+                <img src="https://www.krutingfood.com/28.jpg" alt="ปลาทอดลุยสวนสมุนไพรสด" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+
+          <div>
+            <div class="buffet-tabs" role="tablist" aria-label="หมวดหมู่เมนูบุฟเฟต์">
+              <button class="filter-pill active" data-buffet="larb">ลาบ น้ำพริก และทอด (13)</button>
+              <button class="filter-pill" data-buffet="stirfry">เมนูผัด (13)</button>
+              <button class="filter-pill" data-buffet="curry">เมนูแกง (17)</button>
+              <button class="filter-pill" data-buffet="soup">เมนูซุปและต้ม (14)</button>
+              <button class="filter-pill" data-buffet="dessert">เมนูของหวาน (5)</button>
+            </div>
+            <div class="buffet-dish-grid" id="buffetDishGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Authentic Portfolio Gallery (ALL extracted images) -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">ผลงานการจัดเลี้ยงและภาพทั้งหมดจากทางร้าน</h2>
+            <p class="section-lead">รวมภาพถ่ายสถานที่จัดเลี้ยงโต๊ะจีน เมนูอาหารจริง อาหารเลี้ยงพระ และแบนเนอร์เดิมจาก krutingfood.com ครบทุกภาพ คลิกที่ภาพเพื่อขยายดูรายละเอียดได้</p>
+          </div>
+          <div class="gallery-filters" role="tablist" aria-label="กรองหมวดหมู่ภาพผลงาน">
+            <button class="filter-pill active" data-cat="all">ทั้งหมด (29)</button>
+            <button class="filter-pill" data-cat="banquet">โต๊ะจีนและสถานที่ (10)</button>
+            <button class="filter-pill" data-cat="food">เมนูอาหาร (11)</button>
+            <button class="filter-pill" data-cat="monk">อาหารเลี้ยงพระ (4)</button>
+            <button class="filter-pill" data-cat="banner">แบนเนอร์เดิมของร้าน (4)</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+
+        <div class="monk-strip">
+          <div>
+            <h3>รับจัดอาหารเลี้ยงพระและงานบุญครบวงจร</h3>
+            <p>สำหรับงานเลี้ยงพระ 9 รูป ทางร้านแนะนำจัด 2 โต๊ะเพื่อความสะดวกและสมเกียรติ พร้อมบริการจัดข้าวและอาหารพระพุทธ เจ้าที่ ศาลพระภูมิ เป็นถ้วยเล็กๆ ให้ฟรี ไม่มีค่าใช้จ่ายเพิ่มเติม</p>
+          </div>
+          <a href="#contact" class="btn btn-primary btn-sm">ปรึกษาจัดงานเลี้ยงพระ</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & LINE OA -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-info">
+            <h2>ปรึกษาและจองคิวจัดเลี้ยงกับครูติ้ง</h2>
+            <p>แจ้งวันจัดงาน สถานที่ในจังหวัดเลย และจำนวนโต๊ะหรือจำนวนแขก เพื่อให้ทางร้านช่วยแนะนำแพ็กเกจและคำนวณค่าใช้จ่ายได้อย่างเหมาะสม</p>
+
+            <div class="contact-channels">
+              <a href="tel:0878587665" class="channel-box">
+                <div class="channel-label">โทรศัพท์ติดต่อโดยตรง</div>
+                <div class="channel-value tabular">087-8587665</div>
+              </a>
+              <a href="https://www.facebook.com/Krutingfood" target="_blank" rel="noopener" class="channel-box">
+                <div class="channel-label">Facebook Page</div>
+                <div class="channel-value">ครูติ้งโต๊ะจีน จ.เลย</div>
+              </a>
+            </div>
+
+            <div class="contact-service-area">
+              พื้นที่ให้บริการ: จังหวัดเลย • มัดจำจองคิวโต๊ะจีน 5,000 บาท • LINE ID: <strong style="color:var(--crimson-deep);">@kruting</strong>
+            </div>
+          </div>
+
+          <div class="contact-qr-panel">
+            <h3>แอดไลน์ @kruting</h3>
+            <p>สแกน QR Code เพื่อสอบถามคิวว่าง ขอใบเสนอราคา และเลือกเมนูอาหารกับครูติ้งได้ทันที</p>
+            <div class="qr-frame">
+              <img src="https://www.krutingfood.com/krutingline.png" alt="QR Code ไลน์ @kruting ครูติ้งโต๊ะจีน จ.เลย" />
+            </div>
+            <a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=nrl8017j" target="_blank" rel="noopener" class="btn btn-light btn-sm">
+              เปิดแชท LINE @kruting
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="footer-logo">
+              <img src="https://www.krutingfood.com/logoWeb.png" alt="โลโก้ครูติ้งโต๊ะจีน จ.เลย" />
+            </span>
+            <div>
+              <div class="footer-brand-name">ครูติ้งโต๊ะจีน จ.เลย</div>
+              <div style="font-size:0.84rem; color:#B7A8A8;">krutingfood.com</div>
+            </div>
+          </div>
+          <p class="footer-desc">
+            รับจัดโต๊ะจีนและบุฟเฟต์ในจังหวัดเลย อร่อย สะอาด ถูกปากแน่นอน จัดโต๊ะผ้าคลุมเก้าอี้ผูกโบว์ครบชุดทุกราคา
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>เมนูนำทาง</h4>
+          <ul class="footer-list">
+            <li><a href="#top">หน้าหลัก</a></li>
+            <li><a href="#packages">แพ็กเกจโต๊ะจีน</a></li>
+            <li><a href="#buffet">บริการบุฟเฟต์</a></li>
+            <li><a href="#gallery">ผลงานและภาพทั้งหมด</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>ช่องทางการติดต่อ</h4>
+          <ul class="footer-list">
+            <li><a href="tel:0878587665" class="tabular">โทร: 087-8587665</a></li>
+            <li><a href="https://liff.line.me/1645278921-kWRPP32q/?accountId=nrl8017j" target="_blank" rel="noopener">LINE: @kruting</a></li>
+            <li><a href="https://www.facebook.com/Krutingfood" target="_blank" rel="noopener">Facebook: ครูติ้งโต๊ะจีน จ.เลย</a></li>
+            <li>พื้นที่บริการ: จังหวัดเลย</li>
+          </ul>
+        </div>
+
+        <div class="footer-qr">
+          <img src="https://www.krutingfood.com/krutingline.png" alt="LINE QR @kruting" loading="lazy" />
+          <span>LINE @kruting</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>ครูติ้งโต๊ะจีน จ.เลย — รับจัดโต๊ะจีนและบุฟเฟต์ในจังหวัดเลย</span>
+        <span>แนวคิดออกแบบหน้าตาเว็บไซต์ใหม่ (Visual Redesign Mockup)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="ดูภาพขนาดเต็ม">
+    <button class="lightbox-close" id="lightboxClose" aria-label="ปิดหน้าต่างดูภาพ">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <script>
+    const PACKAGES = {
+      1400: {
+        price: 1400,
+        title: 'โต๊ะจีนราคา 1,400 บาท',
+        sub: 'อาหาร 7 รายการ (เลือกเมนูในแต่ละจานได้)',
+        img: 'https://www.krutingfood.com/1.jpg',
+        courses: [
+          'ข้าวเกรียบ',
+          'ออเดิร์ฟจีน',
+          'ยำหมูยอหนัง / ยำโป๊ยเซียน',
+          'กระเพาะปลา / ต้มจืดเต้าหู้ไข่สาหร่าย / ต้มยำไข่น้ำข้น',
+          'ปลานึ่งมะนาว / ปลานึ่งซีอิ๊ว',
+          'ข้าวผัดรวมกุนเชียง / ข้าวผัดไข่',
+          'ผลไม้สด / ของหวานรวมมิตร'
+        ]
+      },
+      1600: {
+        price: 1600,
+        title: 'โต๊ะจีนราคา 1,600 บาท',
+        sub: 'อาหาร 8 รายการ (เลือกเมนูในแต่ละจานได้)',
+        img: 'https://www.krutingfood.com/16.jpg',
+        courses: [
+          'ข้าวเกรียบ / หมี่กรอบ',
+          'ออเดิร์ฟจีน',
+          'หมูมะนาวเส้นแก้ว / ยำหมูตะไคร้ทรงเครื่อง / ยำรวม',
+          'ไก่พะโล้ / ไก่ผัดเม็ดมะม่วง',
+          'ปลานึ่งมะนาว / ปลาสามรส',
+          'ต้มยำขาหมูน้ำข้น / กระเพาะปลา',
+          'ข้าวผัดเกลือ / หมี่ซั่ว',
+          'ของหวานรวมมิตร / ทับทิมกรอบ / ผลไม้กระป๋อง'
+        ]
+      },
+      1800: {
+        price: 1800,
+        title: 'โต๊ะจีนราคา 1,800 บาท',
+        sub: 'อาหาร 8 รายการ — ชุดยอดนิยมของทางร้าน',
+        img: 'https://www.krutingfood.com/3.jpg',
+        courses: [
+          'ข้าวเกรียบ / หมี่กรอบ',
+          'ออเดิร์ฟจีน / ออเดิร์ฟอีสาน',
+          'ยำโป๊ยเซียน / หมูมะนาวเส้นแก้ว / ยำใหญ่',
+          'แป๊ะซะปลานิล / ปลาช่อนลุยสวน',
+          'ต้มแซ่บซี่โครงอ่อน / ต้มแซ่บเนื้อขาหมู',
+          'พะโล้ขาหมูยอดผัก / ไก่พะโล้',
+          'หมี่ซั่ว / ข้าวผัดปู',
+          'ทับทิมกรอบมะพร้าวอ่อน / โอนีแปะก๊วย / ผลไม้กระป๋อง'
+        ]
+      },
+      2200: {
+        price: 2200,
+        title: 'โต๊ะจีนราคา 2,200 บาท',
+        sub: 'อาหาร 9 รายการ (เลือกเมนูในแต่ละจานได้)',
+        img: 'https://www.krutingfood.com/13.jpg',
+        courses: [
+          'ข้าวเกรียบ / หมี่กรอบ',
+          'ออเดิร์ฟจีน / ออเดิร์ฟทะเล',
+          'ยำรวมทะเล / หมูมะนาวเส้นแก้ว',
+          'แป๊ะซะปลาช่อน / ปลาช่อนลุยสวน',
+          'ต้มยำรวม / ต้มแซ่บ / ซี่โครงหมูตุ๋นยาจีน',
+          'ขาหมู / เป็ดพะโล้',
+          'กระเพาะปลาเนื้อปู + ไข่นกกระทา',
+          'ข้าวผัดปู',
+          'ทับทิมกรอบมะพร้าวอ่อน / โอนีแปะก๊วย'
+        ]
+      },
+      2400: {
+        price: 2400,
+        title: 'โต๊ะจีนราคา 2,400 บาท',
+        sub: 'อาหาร 9 รายการ — ชุดพรีเมียมจัดเต็ม',
+        img: 'https://www.krutingfood.com/10.jpg',
+        courses: [
+          'หมี่กรอบ',
+          'ออเดิร์ฟทะเล / ออเดิร์ฟอีสาน',
+          'หมูมะนาวเส้นแก้ว / ยำหมูตะไคร้ทรงเครื่อง',
+          'ขาหมู + หมั่นโถว / เป็ดพะโล้',
+          'ต้มยำโป๊ะแตก / ต้มแซ่บซี่โครงอ่อน / กุ้งทอดซอสมะนาว',
+          'กระเพาะปลาเนื้อปู + ไข่นกกระทา',
+          'สลัดผัก + ผลไม้ + กุ้งทอด',
+          'ข้าวผัดกุ้ง / หมี่ซั่ว',
+          'บัวลอยมะพร้าวอ่อน / โอนีแปะก๊วย'
+        ]
+      }
+    };
+
+    const BUFFET_MENUS = {
+      larb: ['ลาบหมู', 'ลาบไก่', 'ลาบปลาดุก', 'น้ำพริกลงเรือ', 'น้ำพริกเห็ดฟาง', 'น้ำพริกกะปิ', 'น้ำพริกอ่อง', 'น้ำพริกหนุ่ม', 'น้ำพริกหมูสับ', 'ทอดน่องไก่', 'ทอดปลา', 'ทอดหมูกระเทียม', 'ทอดมันปลา'],
+      stirfry: ['ผัดกะเพรา', 'ผัดพริกแกง', 'ผัดพริกหยวก', 'ผัดผักรวม', 'ผัดขิง', 'ผัดเปรี้ยวหวาน', 'ไก่ผัดเม็ดมะม่วง', 'ผัดเห็ดสามอย่าง', 'ผัดวุ้นเส้น', 'ผัดฉ่าไก่-หมู-ดอลลี่', 'ไก่ผัดโหระพา', 'ปลานิลราดพริก', 'ผัดเผ็ดไก่-หมู'],
+      curry: ['แกงเผ็ด หมู-ไก่', 'แกงเขียวหวาน', 'แกงข่าไก่', 'แกงเทโพ', 'แกงไตปลา', 'แกงคั่วไก่-คั่วกลิ้งหมู', 'แกงส้มปลาทอด', 'แกงส้มไข่ชะอมทอด', 'แกงสายบัว', 'แกงจืดมะระยัดไส้หมูสับ', 'แกงอ่อมหมู', 'แกงเลียง', 'แกงมัสมั่นไก่', 'แกงเห็ดสามอย่าง', 'แกงหน่อไม้', 'แกงจืดไชเท้าซี่โครงหมู', 'พะแนงหมู-ไก่'],
+      soup: ['ต้มยำไก่', 'ต้มยำปลานิล', 'ต้มยำปลาน้ำโขง', 'ต้มแซ่บซี่โครงอ่อนหมู', 'ต้มจืดหมูสับ-เต้าหู้ไข่', 'ต้มจับฉ่าย', 'ต้มยำขาหมู', 'ต้มแซ่บเล้ง', 'ต้มผักกาดดอง', 'ตุ๋นซี่โครงไก่ฟักเห็ดหอม', 'ตุ๋นเยื่อไผ่', 'ตุ๋นซี่โครงอ่อน', 'พะโล้ไข่-หมู', 'ไข่ลูกเขย'],
+      dessert: ['รวมมิตรกะทิสด', 'เฉาก๊วย', 'สาคู-เผือก-ข้าวโพด', 'ทับทิมกรอบ', 'ลอดช่อง']
+    };
+
+    // All 29 gallery/banner assets + logoWeb.png + krutingline.png + favicon.ico = 32/32 extracted files
+    const GALLERY_ITEMS = [
+      // Banquet & Setup (10)
+      { src: 'https://www.krutingfood.com/30.jpg', title: 'จัดโต๊ะจีนกลางแจ้งใต้ร่มไม้ ผ้าคลุมขาวโบว์ทอง', cat: 'banquet', catLabel: 'โต๊ะจีน', featured: true },
+      { src: 'https://www.krutingfood.com/4.jpg', title: 'บรรยากาศการจัดโต๊ะจีน', cat: 'banquet', catLabel: 'โต๊ะจีน' },
+      { src: 'https://www.krutingfood.com/5.jpg', title: 'จัดเตรียมโต๊ะและอุปกรณ์รับรองแขก', cat: 'banquet', catLabel: 'โต๊ะจีน' },
+      { src: 'https://www.krutingfood.com/2.jpg', title: 'ภาพผลงานจัดเลี้ยงโต๊ะจีน', cat: 'banquet', catLabel: 'โต๊ะจีน' },
+      { src: 'https://www.krutingfood.com/11.jpg', title: 'การจัดโต๊ะและเก้าอี้ผูกโบว์ครบชุด', cat: 'banquet', catLabel: 'โต๊ะจีน' },
+      { src: 'https://www.krutingfood.com/15.jpg', title: 'ตัวอย่างมาตรฐานการจัดโต๊ะจีน', cat: 'banquet', catLabel: 'โต๊ะจีน' },
+      { src: 'https://www.krutingfood.com/19.jpg', title: 'บรรยากาศงานเลี้ยงโต๊ะจีน จ.เลย', cat: 'banquet', catLabel: 'โต๊ะจีน' },
+      { src: 'https://www.krutingfood.com/25.jpg', title: 'จัดเลี้ยงโต๊ะจีนพร้อมบริการเสิร์ฟ', cat: 'banquet', catLabel: 'โต๊ะจีน' },
+      { src: 'https://www.krutingfood.com/23.jpg', title: 'ผลงานการจัดเลี้ยงโต๊ะจีนครูติ้ง', cat: 'banquet', catLabel: 'โต๊ะจีน' },
+      { src: 'https://www.krutingfood.com/18.jpg', title: 'บรรยากาศหน้างานและอาหารจัดเลี้ยง', cat: 'banquet', catLabel: 'โต๊ะจีน', portrait: true },
+
+      // Food Dishes (11)
+      { src: 'https://www.krutingfood.com/1.jpg', title: 'สลัดกุ้งทอดผักผลไม้ (ชุด 1,400 บ.)', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'https://www.krutingfood.com/16.jpg', title: 'ยำรวมทะเลหมูยอสดใหม่ (ชุด 1,600 บ.)', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'https://www.krutingfood.com/3.jpg', title: 'เมนูโต๊ะจีนยอดนิยม (ชุด 1,800 บ.)', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'https://www.krutingfood.com/13.jpg', title: 'ยำรสแซ่บเครื่องแน่น (ชุด 2,200 บ.)', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'https://www.krutingfood.com/10.jpg', title: 'เมนูพิเศษโต๊ะจีนพรีเมียม (ชุด 2,400 บ.)', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'https://www.krutingfood.com/14.jpg', title: 'ปลาทอดสมุนไพรสด', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'https://www.krutingfood.com/28.jpg', title: 'ปลาทอดลุยสวนเครื่องสมุนไพร', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'https://www.krutingfood.com/7.jpg', title: 'เมนูอาหารโต๊ะจีนปรุงสดใหม่', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'https://www.krutingfood.com/8.jpg', title: 'อาหารจัดเลี้ยงครูติ้งโต๊ะจีน', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'https://www.krutingfood.com/12.jpg', title: 'เมนูจานหลักโต๊ะจีน', cat: 'food', catLabel: 'เมนูอาหาร' },
+      { src: 'https://www.krutingfood.com/1%20copy.jpg', title: 'ตัวอย่างการจัดเสิร์ฟเมนูอาหาร', cat: 'food', catLabel: 'เมนูอาหาร' },
+
+      // Monk Catering (4)
+      { src: 'https://www.krutingfood.com/1.png', title: 'ชุดอาหารเลี้ยงพระจัดเรียบร้อย', cat: 'monk', catLabel: 'อาหารเลี้ยงพระ' },
+      { src: 'https://www.krutingfood.com/6.jpg', title: 'บริการจัดเลี้ยงอาหารพระสงฆ์', cat: 'monk', catLabel: 'อาหารเลี้ยงพระ' },
+      { src: 'https://www.krutingfood.com/31.jpg', title: 'ชุดอาหารเลี้ยงพระพร้อมถวาย', cat: 'monk', catLabel: 'อาหารเลี้ยงพระ', portrait: true },
+      { src: 'https://www.krutingfood.com/32.jpg', title: 'ภาพงานบุญและอาหารเลี้ยงพระ', cat: 'monk', catLabel: 'อาหารเลี้ยงพระ' },
+
+      // Original Promotional Banners (4)
+      { src: 'https://www.krutingfood.com/krutingfood5.png', title: 'แบนเนอร์ประชาสัมพันธ์ครูติ้ง (ชุดที่ 1)', cat: 'banner', catLabel: 'แบนเนอร์เดิม', wide: true, bannerWide: true },
+      { src: 'https://www.krutingfood.com/krutingfood4.png', title: 'แบนเนอร์ประชาสัมพันธ์ครูติ้ง (ชุดที่ 2)', cat: 'banner', catLabel: 'แบนเนอร์เดิม', wide: true, bannerWide: true },
+      { src: 'https://www.krutingfood.com/krutingfood2.png', title: 'แบนเนอร์ประชาสัมพันธ์ครูติ้ง (ชุดที่ 3)', cat: 'banner', catLabel: 'แบนเนอร์เดิม', wide: true, bannerWide: true },
+      { src: 'https://www.krutingfood.com/krutingfood3.png', title: 'ป้ายแนะนำเมนูอาหารครูติ้ง', cat: 'banner', catLabel: 'แบนเนอร์เดิม' }
+    ];
+
+    let activeTier = 1800;
+
+    function updateEstimate() {
+      const count = Math.max(1, parseInt(document.getElementById('tableCount').value, 10) || 1);
+      const total = count * PACKAGES[activeTier].price;
+      document.getElementById('guestCount').textContent = `(รองรับประมาณ ${(count * 8).toLocaleString('th-TH')} ท่าน)`;
+      document.getElementById('totalEstimate').textContent = `${total.toLocaleString('th-TH')} บาท`;
+    }
+
+    function renderPackage(tier) {
+      activeTier = Number(tier);
+      const data = PACKAGES[activeTier];
+      document.getElementById('pkgImg').src = data.img;
+      document.getElementById('pkgImg').alt = data.title;
+      document.getElementById('pkgTitle').textContent = data.title;
+      document.getElementById('pkgSub').textContent = data.sub;
+
+      const listEl = document.getElementById('pkgCourses');
+      listEl.innerHTML = data.courses.map((item, i) => `
+        <li class="course-row">
+          <span class="course-num tabular">จานที่ ${i + 1}</span>
+          <span class="course-name">${item}</span>
+        </li>
+      `).join('');
+
+      document.querySelectorAll('.tier-tab').forEach(btn => {
+        btn.setAttribute('aria-selected', Number(btn.dataset.tier) === activeTier ? 'true' : 'false');
+      });
+      document.querySelectorAll('.package-thumb-item').forEach(el => {
+        el.classList.toggle('active', Number(el.dataset.tier) === activeTier);
+      });
+      updateEstimate();
+    }
+
+    function renderBuffet(cat) {
+      const items = BUFFET_MENUS[cat] || [];
+      document.getElementById('buffetDishGrid').innerHTML = items.map(name => `
+        <div class="buffet-dish-item">
+          <span class="buffet-dish-dot"></span>
+          <span>${name}</span>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('[data-buffet]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.buffet === cat);
+      });
+    }
+
+    function renderGallery(filterCat) {
+      const items = filterCat === 'all'
+        ? GALLERY_ITEMS
+        : GALLERY_ITEMS.filter(item => item.cat === filterCat);
+
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = items.map(item => `
+        <article class="gallery-card ${item.featured ? 'featured' : ''} ${item.wide ? 'wide' : ''} ${item.portrait ? 'portrait' : ''} ${item.bannerWide ? 'banner-wide' : ''}" data-src="${item.src}" data-title="${item.title}">
+          <div class="gallery-card-media">
+            <img src="${item.src}" alt="${item.title}" loading="lazy" />
+          </div>
+          <div class="gallery-card-footer">
+            <span class="gallery-card-title">${item.title}</span>
+            <span class="gallery-card-cat">${item.catLabel}</span>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.cat === filterCat);
+      });
+    }
+
+    // Bind Package Events
+    document.querySelectorAll('.tier-tab, .package-thumb-item').forEach(el => {
+      el.addEventListener('click', () => renderPackage(el.dataset.tier));
+    });
+
+    document.getElementById('decTable').addEventListener('click', () => {
+      const input = document.getElementById('tableCount');
+      input.value = Math.max(1, (parseInt(input.value, 10) || 1) - 1);
+      updateEstimate();
+    });
+
+    document.getElementById('incTable').addEventListener('click', () => {
+      const input = document.getElementById('tableCount');
+      input.value = Math.min(200, (parseInt(input.value, 10) || 1) + 1);
+      updateEstimate();
+    });
+
+    document.getElementById('tableCount').addEventListener('input', updateEstimate);
+
+    // Bind Buffet Events
+    document.querySelectorAll('[data-buffet]').forEach(btn => {
+      btn.addEventListener('click', () => renderBuffet(btn.dataset.buffet));
+    });
+
+    // Bind Gallery Filter & Lightbox Events
+    document.querySelectorAll('[data-cat]').forEach(btn => {
+      btn.addEventListener('click', () => renderGallery(btn.dataset.cat));
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    document.getElementById('galleryGrid').addEventListener('click', e => {
+      const card = e.target.closest('.gallery-card');
+      if (!card) return;
+      lightboxImg.src = card.dataset.src;
+      lightboxImg.alt = card.dataset.title;
+      lightboxCaption.textContent = card.dataset.title;
+      lightbox.classList.add('open');
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightboxImg.src = '';
+    }
+
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Init
+    renderPackage(1800);
+    renderBuffet('larb');
+    renderGallery('all');
+  </script>
+</body>
+</html>
